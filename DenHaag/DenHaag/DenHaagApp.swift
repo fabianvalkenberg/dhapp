@@ -18,6 +18,15 @@ struct DenHaagApp: App {
         studie: "Den Haag-app",
         organisatie: "de gemeente Den Haag",
         tint: AppColors.groen3,
+        // Voorbeeldopdrachten: vervang ze per testronde door de echte.
+        taken: [
+            Testtaak(id: "lantaarnpaal", titel: "Lantaarnpaal melden",
+                     opdracht: "De lantaarnpaal voor je huis is kapot. Geef dat door aan de gemeente."),
+            Testtaak(id: "oud-papier", titel: "Oud papier opzoeken",
+                     opdracht: "Je wilt weten wanneer het oud papier wordt opgehaald. Zoek dat op."),
+            Testtaak(id: "afspraak", titel: "Afspraak bekijken",
+                     opdracht: "Je hebt een afspraak bij de gemeente. Zoek op wanneer die is."),
+        ],
         uiterlijk: .light
     ))
     @State private var showSplash = true

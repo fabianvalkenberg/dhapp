@@ -160,6 +160,13 @@ README daar. In deze app: profielmenu › "Test opnemen" en "Opnames van tests".
 - ⚠️ Een nieuw schermvullend scherm in `MainTabView` krijgt een
   `.testopnameScherm("naam")`, anders telt het dashboard de tikken bij het
   scherm eronder.
+- De opdrachten voor de deelnemer staan in `DenHaagApp` (`taken:`). Het zijn nu
+  voorbeelden; vervang ze per testronde. Tijdens de test staat er geen
+  opnameknop in beeld: stoppen met twee vingers anderhalve seconde stilhouden
+  of via profielmenu › "Stop de opname".
+- ⚠️ De opnames staan op een gedeelde plek (App Group
+  `group.nl.fabianvalkenberg.testopname`, in `project.yml` onder `entitlements`),
+  zodat de losse app "Testopnames" ze toont. Haal die groep niet weg.
 - ⚠️ Wie meebouwt heeft toegang tot de privé-repo van het pakket nodig, anders
   haalt Xcode het pakket niet op en bouwt de app niet.
 - De simulator neemt geen echt scherm op (nagebootste bron). Echte opnames

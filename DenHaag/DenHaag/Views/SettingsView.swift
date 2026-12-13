@@ -114,14 +114,15 @@ struct SettingsView: View {
                             .buttonStyle(.plain)
 
                             // Gebruikerstest opnemen: eerst het akkoordscherm, dan loopt de opname.
+                            // Loopt er al een opname, dan stopt dezelfde regel hem (er staat geen lampje in beeld).
                             Button {
                                 isPresented = false
-                                testopname.vraagAkkoord()
+                                if testopname.isBezig { testopname.vraagStop() } else { testopname.vraagAkkoord() }
                             } label: {
-                                SettingsMenuItem(systemIcon: "record.circle", title: lang.t("testopname_start"))
+                                SettingsMenuItem(systemIcon: testopname.isBezig ? "stop.circle" : "record.circle",
+                                                 title: lang.t(testopname.isBezig ? "testopname_stop" : "testopname_start"))
                             }
                             .buttonStyle(.plain)
-                            .disabled(testopname.isBezig)
 
                             // Opnames die op dit toestel staan: delen of weggooien.
                             Button {

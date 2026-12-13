@@ -12,7 +12,7 @@ packages:
     from: "11.0.0"
   Testopname:
     url: https://github.com/fabianvalkenberg/testopname.git
-    from: "0.1.0"
+    from: "0.2.0"
 targets:
   DenHaag:
     type: application
@@ -67,6 +67,12 @@ targets:
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         NSSpeechRecognitionUsageDescription: "Den Haag gebruikt spraakherkenning om je gesproken vraag om te zetten naar tekst."
+    entitlements:
+      path: DenHaag/DenHaag.entitlements
+      properties:
+        # Gedeelde plek voor testopnames, zodat de app "Testopnames" ze kan tonen.
+        com.apple.security.application-groups:
+          - group.nl.fabianvalkenberg.testopname
     settings:
       INFOPLIST_FILE: DenHaag/Info.plist
       GENERATE_INFOPLIST_FILE: false

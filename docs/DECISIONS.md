@@ -591,5 +591,11 @@ app Bestanden (`UIFileSharingEnabled`). De teksten bij de camera- en
 microfoonvraag van iOS noemen nu ook de test. "Test opnemen" staat in elke
 versie in het profielmenu, niet alleen in "Prototype testen".
 
-**Terugdraaien:** het pakket en de twee menuregels weghalen; er hangt verder
-niets aan.
+**Later op 13-12 (pakket 0.2.0):** geen opnameknop meer in beeld (wens
+Fabian), drie voorbeeldopdrachten met na elke opdracht de vraag hoe makkelijk
+het was, en de opnames op een gedeelde plek zodat de losse app "Testopnames" ze
+toont en deelt. De voorbeeldopdrachten (lantaarnpaal, oud papier, afspraak)
+zijn door Claude gekozen en moeten per testronde vervangen worden.
+
+**Terugdraaien:** het pakket, de menuregels en de App Group in `project.yml`
+weghalen; er hangt verder niets aan.
