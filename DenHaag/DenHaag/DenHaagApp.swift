@@ -1,5 +1,6 @@
 import SwiftUI
 import FirebaseCore
+import Testopname
 
 @main
 struct DenHaagApp: App {
@@ -12,6 +13,13 @@ struct DenHaagApp: App {
     @StateObject private var berichten = BerichtenStore()
     @StateObject private var rol = RolManager()
     @StateObject private var melding = MeldingStore()
+    /// Opname van een gebruikerstest (scherm, stem, gezicht); start in het profielmenu.
+    @StateObject private var testopname = Testopname(instellingen: TestopnameInstellingen(
+        studie: "Den Haag-app",
+        organisatie: "de gemeente Den Haag",
+        tint: AppColors.groen3,
+        uiterlijk: .light
+    ))
     @State private var showSplash = true
     @Environment(\.scenePhase) private var scenePhase
 
@@ -35,6 +43,7 @@ struct DenHaagApp: App {
                 .environmentObject(berichten)
                 .environmentObject(rol)
                 .environmentObject(melding)
+                .environmentObject(testopname)
                 .opacity(showSplash ? 0 : 1)
 
                 if showSplash {
@@ -55,6 +64,12 @@ struct DenHaagApp: App {
                 // Splash screen: logo, daarna naar home
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                     showSplash = false
+                    #if DEBUG
+                    // Testharnas: `-testopname` opent direct het akkoordscherm.
+                    if ProcessInfo.processInfo.arguments.contains("-testopname") {
+                        testopname.vraagAkkoord(deelnemer: "D00")
+                    }
+                    #endif
                 }
             }
         }

@@ -20,10 +20,12 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Den Haag gebruikt je camera alleen om de QR-code op je fietspas te scannen.</string>
+	<string>Den Haag gebruikt je camera om de QR-code op je fietspas te scannen. Bij een test filmen we je gezicht alleen als je dat goed vindt.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Den Haag gebruikt je microfoon voor spraakherkenning zodat je je vraag kunt inspreken.</string>
+	<string>Den Haag gebruikt je microfoon zodat je je vraag kunt inspreken. Bij een test nemen we je stem alleen op als je dat goed vindt.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Den Haag gebruikt spraakherkenning om je gesproken vraag om te zetten naar tekst.</string>
 	<key>UIAppFonts</key>
@@ -44,6 +46,8 @@
 		<string>TheMixB W7 Bold.otf</string>
 		<string>TheMixB W8 ExtraBold.otf</string>
 	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

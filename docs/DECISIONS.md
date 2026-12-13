@@ -572,3 +572,24 @@ Nu gedraagt Versie 2 zich als "Prototype testen": bij elk openen van de app
 begint elke nieuwe deelnemer bij zijn eigen naam. De vlag `naamGevraagdV2`
 wordt niet meer gelezen; een oude waarde op een toestel doet dus niets meer.
 Overslaan geeft nog steeds "Hallo,".
+
+## 2026-12-13 · Testopname komt uit een los pakket
+
+Een gebruikerstest opnemen (scherm, stem en met akkoord het gezicht, plus
+tikken en schermnamen) zit niet in deze app maar in het pakket `testopname`
+(`github.com/fabianvalkenberg/testopname`, vanaf 0.1.0). Deze app start het
+vanuit het profielmenu en geeft schermnamen door.
+
+**Waarom:** Fabian wil dezelfde opname in elke app die hij test. De besluiten
+over de opname zelf (één video, alles blijft op het toestel, lokaal dashboard,
+akkoord in twee vinkjes) staan in `docs/DECISIONS.md` van het pakket.
+
+**In deze app gekozen:** organisatie "de gemeente Den Haag" en bewaartermijn
+"6 maanden" staan letterlijk in het akkoordscherm; de termijn is een aanname
+en moet kloppen met wat het team echt doet. De opnames zijn zichtbaar in de
+app Bestanden (`UIFileSharingEnabled`). De teksten bij de camera- en
+microfoonvraag van iOS noemen nu ook de test. "Test opnemen" staat in elke
+versie in het profielmenu, niet alleen in "Prototype testen".
+
+**Terugdraaien:** het pakket en de twee menuregels weghalen; er hangt verder
+niets aan.

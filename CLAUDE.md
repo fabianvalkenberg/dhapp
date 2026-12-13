@@ -58,7 +58,7 @@ Launchen lukt niet als het toestel op slot staat (installeren wél).
 Testharnas (alleen DEBUG), als launch-argumenten bij `xcrun simctl launch`:
 `-versie v1|v2|v3|test` · `-rol inwoner|ondernemer` · `-geennaam` ·
 `-tab buurt|regelen|hulp` · `-scherm <naam>` (zie DECISIONS) · `-melding` · `-meldstap <intro|wat|waar|foto|onveilig|vervolg|contact|controle|klaar>`
-· `-meldcat <verlichting|auto|container|grofvuil|anders>` · `-fietspas` · `-zwemmen`
+· `-meldcat <verlichting|auto|container|grofvuil|anders>` · `-fietspas` · `-zwemmen` · `-testopname` (opent het akkoordscherm van de testopname)
 · `-buurtfilter <onderwerp>` (bijv. `fietsparkeren`). Testcodes voor de
 foutschermen van "pas toevoegen" staan in DECISIONS.md (2026-11-10).
 
@@ -147,6 +147,24 @@ foutschermen van "pas toevoegen" staan in DECISIONS.md (2026-11-10).
   samenvatting van derden. Kwijtschelding: ontvangstbevestiging binnen 10 dagen,
   besluit binnen 13 weken, bezwaar binnen 10 dagen.
 
+## Testopname
+
+Een gebruikerstest opnemen (scherm, stem, met akkoord het gezicht) zit in een
+los pakket: `github.com/fabianvalkenberg/testopname` (privé), lokaal in
+`~/Dropbox/03 - Werk/Design/testopname`. Gebruik, grenzen en dashboard: de
+README daar. In deze app: profielmenu › "Test opnemen" en "Opnames van tests".
+
+- ⚠️ Wijzigingen aan opname, akkoordscherm of dashboard horen in het pakket,
+  niet hier. Hier staat alleen de koppeling (`DenHaagApp`, `SettingsView`) en
+  de schermnamen (`.testopnameScherm` in `MainTabView`).
+- ⚠️ Een nieuw schermvullend scherm in `MainTabView` krijgt een
+  `.testopnameScherm("naam")`, anders telt het dashboard de tikken bij het
+  scherm eronder.
+- ⚠️ Wie meebouwt heeft toegang tot de privé-repo van het pakket nodig, anders
+  haalt Xcode het pakket niet op en bouwt de app niet.
+- De simulator neemt geen echt scherm op (nagebootste bron). Echte opnames
+  test je op het toestel.
+
 ## Uitlegvideo's
 
 Korte portrait-video's die een onderwerp uitleggen, nu bij kwijtschelding.
@@ -162,6 +180,11 @@ Korte portrait-video's die een onderwerp uitleggen, nu bij kwijtschelding.
 - Video's per taal zijn losse opnames met een eigen script, geen vertaling.
 
 ## Open werk
+
+- [ ] **Testopname is niet op een echt toestel gedraaid.** Na te lopen op de
+      iPhone: start, de vraag van iOS, scherm + stem + gezicht in één video,
+      lopen ze gelijk, stoppen, delen met AirDrop, map openen in het dashboard.
+- [ ] De akkoordtekst van de testopname is niet getoetst door privacy/juridisch.
 
 - [ ] ⚠️ De oude **lokale** branches `main` en `werk-2026-11-07` bevatten een
       API-sleutel in de geschiedenis en lopen niet gelijk met `origin/main`:

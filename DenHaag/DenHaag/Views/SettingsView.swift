@@ -1,4 +1,5 @@
 import SwiftUI
+import Testopname
 
 struct SettingsView: View {
     @EnvironmentObject var lang: LanguageManager
@@ -12,6 +13,8 @@ struct SettingsView: View {
     @EnvironmentObject var versie: VersieManager
     @EnvironmentObject var rol: RolManager
     @State private var showBerichtVoorkeuren = false
+    @EnvironmentObject var testopname: Testopname
+    @State private var showOpnames = false
 
     private var safeTop: CGFloat { AppDesign.safeAreaTop }
 
@@ -110,6 +113,24 @@ struct SettingsView: View {
                             }
                             .buttonStyle(.plain)
 
+                            // Gebruikerstest opnemen: eerst het akkoordscherm, dan loopt de opname.
+                            Button {
+                                isPresented = false
+                                testopname.vraagAkkoord()
+                            } label: {
+                                SettingsMenuItem(systemIcon: "record.circle", title: lang.t("testopname_start"))
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(testopname.isBezig)
+
+                            // Opnames die op dit toestel staan: delen of weggooien.
+                            Button {
+                                showOpnames = true
+                            } label: {
+                                SettingsMenuItem(systemIcon: "film.stack", title: lang.t("testopname_lijst"))
+                            }
+                            .buttonStyle(.plain)
+
                             // Feedback (testverslag)
                             Button {
                                 AnalyticsService.track("open_feedback")
@@ -192,6 +213,19 @@ struct SettingsView: View {
                     .transition(.move(edge: .trailing))
                     .zIndex(1)
             }
+        }
+        .sheet(isPresented: $showOpnames) {
+            NavigationStack {
+                TestopnamenLijst()
+                    .navigationTitle(lang.t("testopname_lijst"))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button(lang.t("testopname_sluiten")) { showOpnames = false }
+                        }
+                    }
+            }
+            .tint(AppColors.groen3)
         }
         .fullScreenCover(isPresented: $showOnboarding) {
             // Na afloop terug naar home, zodat je de gekozen tegels meteen ziet.

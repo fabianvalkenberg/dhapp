@@ -10,6 +10,9 @@ packages:
   Firebase:
     url: https://github.com/firebase/firebase-ios-sdk.git
     from: "11.0.0"
+  Testopname:
+    url: https://github.com/fabianvalkenberg/testopname.git
+    from: "0.1.0"
 targets:
   DenHaag:
     type: application
@@ -17,6 +20,7 @@ targets:
     dependencies:
       - package: Firebase
         product: FirebaseFirestore
+      - package: Testopname
     sources:
       - path: DenHaag
         excludes:
@@ -58,8 +62,10 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        NSCameraUsageDescription: "Den Haag gebruikt je camera alleen om de QR-code op je fietspas te scannen."
-        NSMicrophoneUsageDescription: "Den Haag gebruikt je microfoon voor spraakherkenning zodat je je vraag kunt inspreken."
+        NSCameraUsageDescription: "Den Haag gebruikt je camera om de QR-code op je fietspas te scannen. Bij een test filmen we je gezicht alleen als je dat goed vindt."
+        NSMicrophoneUsageDescription: "Den Haag gebruikt je microfoon zodat je je vraag kunt inspreken. Bij een test nemen we je stem alleen op als je dat goed vindt."
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
         NSSpeechRecognitionUsageDescription: "Den Haag gebruikt spraakherkenning om je gesproken vraag om te zetten naar tekst."
     settings:
       INFOPLIST_FILE: DenHaag/Info.plist
