@@ -599,3 +599,12 @@ zijn door Claude gekozen en moeten per testronde vervangen worden.
 
 **Terugdraaien:** het pakket, de menuregels en de App Group in `project.yml`
 weghalen; er hangt verder niets aan.
+
+## 2026-12-13 (avond) · App Group vraagt een account in Xcode
+
+Door de gedeelde plek voor opnames bouwt de app alleen nog voor een toestel als
+Xcode een Apple-account heeft dat bij het team hoort. Zonder account faalde de
+bouw op "No Accounts"; de App Store Connect-sleutel kon de App Group niet
+aanmelden. Na inloggen lukte het direct. **Gevolg voor mede-bouwers:** een eigen
+toestel vraagt toegang tot het team; de simulator werkt zonder. Dit kan ook de
+volgende TestFlight-build raken: het profiel daarvoor moet de App Group bevatten.

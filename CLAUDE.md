@@ -18,8 +18,8 @@ UI-teksten en toon: `docs/VOICE.md` · afwegingen zonder besluit:
   bouwen mee: één wijziging per branch, pull request naar `main`, Fabian
   merget. Nooit rechtstreeks naar `main` pushen. Werkwijze:
   `docs/SAMENWERKEN.md`.
-- **Toestel:** iPhone 15 "Fappiefoon", device-id
-  `D86F08DE-A6F8-5727-AB6C-C151C89B5149`. Verschijnt als `unavailable` bij
+- **Toestel:** iPhone 18 Pro "Fappiefoon", device-id
+  `00008160-000A3C243A800036`. Verschijnt als `unavailable` bij
   vergrendeling of losse kabel.
 - **Dashboard:** los Node-project in `dashboard/`, live op
   https://dashboard-tau-pink-91.vercel.app
@@ -54,6 +54,9 @@ Toestel via kabel: zelfde commando met
 `-destination 'platform=iOS,name=Fappiefoon' -allowProvisioningUpdates
 -derivedDataPath build/device`, daarna `xcrun devicectl device install app`.
 Launchen lukt niet als het toestel op slot staat (installeren wél).
+⚠️ Bouwen voor het toestel vraagt een Apple-account in Xcode (Settings › Apple
+Accounts). "No Accounts" of "doesn't include the App Groups capability" = eerst
+inloggen. Geeft installeren "Failed to allocate RSD device": nog een keer proberen.
 
 Testharnas (alleen DEBUG), als launch-argumenten bij `xcrun simctl launch`:
 `-versie v1|v2|v3|test` · `-rol inwoner|ondernemer` · `-geennaam` ·
@@ -188,9 +191,13 @@ Korte portrait-video's die een onderwerp uitleggen, nu bij kwijtschelding.
 
 ## Open werk
 
-- [ ] **Testopname is niet op een echt toestel gedraaid.** Na te lopen op de
-      iPhone: start, de vraag van iOS, scherm + stem + gezicht in één video,
-      lopen ze gelijk, stoppen, delen met AirDrop, map openen in het dashboard.
+- [ ] **Testopname staat op de iPhone, maar is daar nog niet gebruikt** (DH app
+      en losse app Testopnames, 13-12). Na te lopen: start, de vraag van iOS,
+      scherm + stem + gezicht in één video, lopen ze gelijk, stoppen met twee
+      vingers (botst dat met knijpen op de kaart?), verschijnt de opname in
+      Testopnames, delen met AirDrop, map openen in het dashboard.
+- [ ] De drie opdrachten in `DenHaagApp.swift` zijn voorbeelden; Fabian levert
+      de echte.
 - [ ] De akkoordtekst van de testopname is niet getoetst door privacy/juridisch.
 
 - [ ] ⚠️ De oude **lokale** branches `main` en `werk-2026-11-07` bevatten een
