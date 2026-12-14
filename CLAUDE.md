@@ -191,11 +191,10 @@ Korte portrait-video's die een onderwerp uitleggen, nu bij kwijtschelding.
 
 ## Open werk
 
-- [ ] **Testopname staat op de iPhone, maar is daar nog niet gebruikt** (DH app
-      en losse app Testopnames, 13-12). Na te lopen: start, de vraag van iOS,
-      scherm + stem + gezicht in één video, lopen ze gelijk, stoppen met twee
-      vingers (botst dat met knijpen op de kaart?), verschijnt de opname in
-      Testopnames, delen met AirDrop, map openen in het dashboard.
+- [ ] Testopname werkt op de iPhone (pakket 0.3.0, 14-12: start, stem en gezicht
+      rechtop). Nog na te lopen: lopen beeld en gezicht gelijk, botst stoppen met twee
+      vingers met knijpen op de kaart, delen met AirDrop, map openen in het dashboard.
+      Problemen met opnemen los je op in het pakket (`Design/testopname`), niet hier.
 - [ ] De drie opdrachten in `DenHaagApp.swift` zijn voorbeelden; Fabian levert
       de echte.
 - [ ] De akkoordtekst van de testopname is niet getoetst door privacy/juridisch.

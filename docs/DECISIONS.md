@@ -608,3 +608,9 @@ bouw op "No Accounts"; de App Store Connect-sleutel kon de App Group niet
 aanmelden. Na inloggen lukte het direct. **Gevolg voor mede-bouwers:** een eigen
 toestel vraagt toegang tot het team; de simulator werkt zonder. Dit kan ook de
 volgende TestFlight-build raken: het profiel daarvoor moet de App Group bevatten.
+
+## 2026-12-14 · Testopname naar pakket 0.3.0
+
+De opname stopte op de iPhone meteen met "de microfoon staat uit", zonder uitweg. Vanaf 0.3.0
+is er een knop naar Instellingen of "Probeer opnieuw", staat het gezicht rechtop en zit het
+scherm in een telefoonkader. Waaroms: `docs/DECISIONS.md` van het pakket.

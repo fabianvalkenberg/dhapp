@@ -12,7 +12,7 @@ packages:
     from: "11.0.0"
   Testopname:
     url: https://github.com/fabianvalkenberg/testopname.git
-    from: "0.2.0"
+    from: "0.3.0"
 targets:
   DenHaag:
     type: application
