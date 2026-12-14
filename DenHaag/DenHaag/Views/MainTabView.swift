@@ -1,4 +1,5 @@
 import SwiftUI
+import Testopname
 
 struct MainTabView: View {
     @ObservedObject var settings: HomeSettingsModel
@@ -107,6 +108,7 @@ struct MainTabView: View {
                         selectedTab = .buurt
                     }
                 )
+                .testopnameScherm("mijnfietspassen")
                 .transition(.move(edge: .bottom))
                 // Vaste laag: zonder zIndex slaat SwiftUI de wegschuif-animatie over.
                 .zIndex(1)
@@ -123,12 +125,14 @@ struct MainTabView: View {
             // Full-screen slide-in overlays (over tab bar)
             if showCustomizeSheet {
                 CustomizeHomeView(settings: settings, isPresented: $showCustomizeSheet)
+                    .testopnameScherm("customizehome")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
             if showSettings {
                 SettingsView(settings: settings, isPresented: $showSettings)
+                    .testopnameScherm("settings")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
@@ -137,60 +141,70 @@ struct MainTabView: View {
                 AppointmentDetailView(onClose: {
                     showAppointment = false
                 })
+                .testopnameScherm("appointment")
                 .transition(.move(edge: .trailing))
                 .zIndex(20)
             }
 
             if showParkeren {
                 ParkeerPageView(isPresented: $showParkeren)
+                    .testopnameScherm("parkeer")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
             if showAfval {
                 AfvalView(isPresented: $showAfval)
+                    .testopnameScherm("afval")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
             if showAfvalkalender {
                 AfvalkalenderView(isPresented: $showAfvalkalender)
+                    .testopnameScherm("afvalkalender")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
             if showZwemmen {
                 ZwemmenView(isPresented: $showZwemmen)
+                    .testopnameScherm("zwemmen")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
             if showKwijtschelding {
                 KwijtscheldingDetailView(isPresented: $showKwijtschelding)
+                    .testopnameScherm("kwijtschelding")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
             if showAanvraag {
                 AanvraagDetailView(isPresented: $showAanvraag)
+                    .testopnameScherm("aanvraag")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
             if let kind = infoKind {
                 InfoDetailView(kind: kind) { infoKind = nil }
+                    .testopnameScherm("info")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
             if showPaspoort {
                 PaspoortAanvraagView(isPresented: $showPaspoort)
+                    .testopnameScherm("paspoortaanvraag")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
             if showBerichten {
                 BerichtenView(isPresented: $showBerichten)
+                    .testopnameScherm("berichten")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
@@ -200,12 +214,14 @@ struct MainTabView: View {
                     showMeldingStatus = false
                     showMelding = true
                 }
+                .testopnameScherm("meldingstatus")
                 .transition(.move(edge: .trailing))
                 .zIndex(20)
             }
 
             if showVergunningen {
                 VergunningenPageView(isPresented: $showVergunningen)
+                    .testopnameScherm("vergunningen")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
@@ -238,12 +254,15 @@ struct MainTabView: View {
                     berichten.stuur(.meldingen, titel: lang.t("push_melding_titel"),
                                     tekst: String(format: lang.t("push_melding_tekst"), wat.lowercased(), nummer), na: 5)
                 }
+                    .testopnameScherm("melding")
                     .transition(.move(edge: .trailing))
                     .zIndex(20)
             }
 
         }
         .ignoresSafeArea(.keyboard)
+        // De tabs bestaan altijd alle vier; de testopname moet weten welke in beeld is.
+        .onChange(of: selectedTab, initial: true) { _, tab in Testopname.basisScherm(tab.rawValue) }
         .animation(.easeInOut(duration: 0.35), value: showCustomizeSheet)
         .animation(.easeInOut(duration: 0.35), value: showSettings)
         .animation(.easeInOut(duration: 0.35), value: showAppointment)

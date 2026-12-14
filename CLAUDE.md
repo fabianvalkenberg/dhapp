@@ -18,8 +18,8 @@ UI-teksten en toon: `docs/VOICE.md` · afwegingen zonder besluit:
   bouwen mee: één wijziging per branch, pull request naar `main`, Fabian
   merget. Nooit rechtstreeks naar `main` pushen. Werkwijze:
   `docs/SAMENWERKEN.md`.
-- **Toestel:** iPhone 15 "Fappiefoon", device-id
-  `D86F08DE-A6F8-5727-AB6C-C151C89B5149`. Verschijnt als `unavailable` bij
+- **Toestel:** iPhone 18 Pro "Fappiefoon", device-id
+  `00008160-000A3C243A800036`. Verschijnt als `unavailable` bij
   vergrendeling of losse kabel.
 - **Dashboard:** los Node-project in `dashboard/`, live op
   https://dashboard-tau-pink-91.vercel.app
@@ -54,11 +54,14 @@ Toestel via kabel: zelfde commando met
 `-destination 'platform=iOS,name=Fappiefoon' -allowProvisioningUpdates
 -derivedDataPath build/device`, daarna `xcrun devicectl device install app`.
 Launchen lukt niet als het toestel op slot staat (installeren wél).
+⚠️ Bouwen voor het toestel vraagt een Apple-account in Xcode (Settings › Apple
+Accounts). "No Accounts" of "doesn't include the App Groups capability" = eerst
+inloggen. Geeft installeren "Failed to allocate RSD device": nog een keer proberen.
 
 Testharnas (alleen DEBUG), als launch-argumenten bij `xcrun simctl launch`:
 `-versie v1|v2|v3|test` · `-rol inwoner|ondernemer` · `-geennaam` ·
 `-tab buurt|regelen|hulp` · `-scherm <naam>` (zie DECISIONS) · `-melding` · `-meldstap <intro|wat|waar|foto|onveilig|vervolg|contact|controle|klaar>`
-· `-meldcat <verlichting|auto|container|grofvuil|anders>` · `-fietspas` · `-zwemmen`
+· `-meldcat <verlichting|auto|container|grofvuil|anders>` · `-fietspas` · `-zwemmen` · `-testopname` (opent het akkoordscherm van de testopname)
 · `-buurtfilter <onderwerp>` (bijv. `fietsparkeren`). Testcodes voor de
 foutschermen van "pas toevoegen" staan in DECISIONS.md (2026-11-10).
 
@@ -147,6 +150,31 @@ foutschermen van "pas toevoegen" staan in DECISIONS.md (2026-11-10).
   samenvatting van derden. Kwijtschelding: ontvangstbevestiging binnen 10 dagen,
   besluit binnen 13 weken, bezwaar binnen 10 dagen.
 
+## Testopname
+
+Een gebruikerstest opnemen (scherm, stem, met akkoord het gezicht) zit in een
+los pakket: `github.com/fabianvalkenberg/testopname` (privé), lokaal in
+`~/Dropbox/03 - Werk/Design/testopname`. Gebruik, grenzen en dashboard: de
+README daar. In deze app: profielmenu › "Test opnemen" en "Opnames van tests".
+
+- ⚠️ Wijzigingen aan opname, akkoordscherm of dashboard horen in het pakket,
+  niet hier. Hier staat alleen de koppeling (`DenHaagApp`, `SettingsView`) en
+  de schermnamen (`.testopnameScherm` in `MainTabView`).
+- ⚠️ Een nieuw schermvullend scherm in `MainTabView` krijgt een
+  `.testopnameScherm("naam")`, anders telt het dashboard de tikken bij het
+  scherm eronder.
+- De opdrachten voor de deelnemer staan in `DenHaagApp` (`taken:`). Het zijn nu
+  voorbeelden; vervang ze per testronde. Tijdens de test staat er geen
+  opnameknop in beeld: stoppen met twee vingers anderhalve seconde stilhouden
+  of via profielmenu › "Stop de opname".
+- ⚠️ De opnames staan op een gedeelde plek (App Group
+  `group.nl.fabianvalkenberg.testopname`, in `project.yml` onder `entitlements`),
+  zodat de losse app "Testopnames" ze toont. Haal die groep niet weg.
+- ⚠️ Wie meebouwt heeft toegang tot de privé-repo van het pakket nodig, anders
+  haalt Xcode het pakket niet op en bouwt de app niet.
+- De simulator neemt geen echt scherm op (nagebootste bron). Echte opnames
+  test je op het toestel.
+
 ## Uitlegvideo's
 
 Korte portrait-video's die een onderwerp uitleggen, nu bij kwijtschelding.
@@ -162,6 +190,14 @@ Korte portrait-video's die een onderwerp uitleggen, nu bij kwijtschelding.
 - Video's per taal zijn losse opnames met een eigen script, geen vertaling.
 
 ## Open werk
+
+- [ ] Testopname werkt op de iPhone (pakket 0.3.0, 14-12: start, stem en gezicht
+      rechtop). Nog na te lopen: lopen beeld en gezicht gelijk, botst stoppen met twee
+      vingers met knijpen op de kaart, delen met AirDrop, map openen in het dashboard.
+      Problemen met opnemen los je op in het pakket (`Design/testopname`), niet hier.
+- [ ] De drie opdrachten in `DenHaagApp.swift` zijn voorbeelden; Fabian levert
+      de echte.
+- [ ] De akkoordtekst van de testopname is niet getoetst door privacy/juridisch.
 
 - [ ] ⚠️ De oude **lokale** branches `main` en `werk-2026-11-07` bevatten een
       API-sleutel in de geschiedenis en lopen niet gelijk met `origin/main`:

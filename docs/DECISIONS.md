@@ -572,3 +572,45 @@ Nu gedraagt Versie 2 zich als "Prototype testen": bij elk openen van de app
 begint elke nieuwe deelnemer bij zijn eigen naam. De vlag `naamGevraagdV2`
 wordt niet meer gelezen; een oude waarde op een toestel doet dus niets meer.
 Overslaan geeft nog steeds "Hallo,".
+
+## 2026-12-13 · Testopname komt uit een los pakket
+
+Een gebruikerstest opnemen (scherm, stem en met akkoord het gezicht, plus
+tikken en schermnamen) zit niet in deze app maar in het pakket `testopname`
+(`github.com/fabianvalkenberg/testopname`, vanaf 0.1.0). Deze app start het
+vanuit het profielmenu en geeft schermnamen door.
+
+**Waarom:** Fabian wil dezelfde opname in elke app die hij test. De besluiten
+over de opname zelf (één video, alles blijft op het toestel, lokaal dashboard,
+akkoord in twee vinkjes) staan in `docs/DECISIONS.md` van het pakket.
+
+**In deze app gekozen:** organisatie "de gemeente Den Haag" en bewaartermijn
+"6 maanden" staan letterlijk in het akkoordscherm; de termijn is een aanname
+en moet kloppen met wat het team echt doet. De opnames zijn zichtbaar in de
+app Bestanden (`UIFileSharingEnabled`). De teksten bij de camera- en
+microfoonvraag van iOS noemen nu ook de test. "Test opnemen" staat in elke
+versie in het profielmenu, niet alleen in "Prototype testen".
+
+**Later op 13-12 (pakket 0.2.0):** geen opnameknop meer in beeld (wens
+Fabian), drie voorbeeldopdrachten met na elke opdracht de vraag hoe makkelijk
+het was, en de opnames op een gedeelde plek zodat de losse app "Testopnames" ze
+toont en deelt. De voorbeeldopdrachten (lantaarnpaal, oud papier, afspraak)
+zijn door Claude gekozen en moeten per testronde vervangen worden.
+
+**Terugdraaien:** het pakket, de menuregels en de App Group in `project.yml`
+weghalen; er hangt verder niets aan.
+
+## 2026-12-13 (avond) · App Group vraagt een account in Xcode
+
+Door de gedeelde plek voor opnames bouwt de app alleen nog voor een toestel als
+Xcode een Apple-account heeft dat bij het team hoort. Zonder account faalde de
+bouw op "No Accounts"; de App Store Connect-sleutel kon de App Group niet
+aanmelden. Na inloggen lukte het direct. **Gevolg voor mede-bouwers:** een eigen
+toestel vraagt toegang tot het team; de simulator werkt zonder. Dit kan ook de
+volgende TestFlight-build raken: het profiel daarvoor moet de App Group bevatten.
+
+## 2026-12-14 · Testopname naar pakket 0.3.0
+
+De opname stopte op de iPhone meteen met "de microfoon staat uit", zonder uitweg. Vanaf 0.3.0
+is er een knop naar Instellingen of "Probeer opnieuw", staat het gezicht rechtop en zit het
+scherm in een telefoonkader. Waaroms: `docs/DECISIONS.md` van het pakket.
