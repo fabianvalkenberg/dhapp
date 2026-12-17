@@ -83,6 +83,8 @@ foutschermen van "pas toevoegen" staan in DECISIONS.md (2026-11-10).
   meldflow: `HfvOJp3cD2kSUXPf8Yx3TA`, node 1104-5637). Designers zetten
   bugs als "Fix"-frame met instructiekaart in "DH App | Design file"
   (`wvwF4ED2uW2omIH8vYvDSx`); de kaart is de spec, inclusief "niet aanpassen".
+  De fietsen-flows staan ook daar, pagina "🚲 Fietsen", sectie "HKW Flows · MVP"
+  (node 5135:115157); de pagina met dezelfde naam in `L55Hzh3…` heeft alleen oude schetsen.
 - ⚠️ Gestapelde PR's samenvoegen met merge-commits (geen squash), in
   stapelvolgorde, telkens eerst de volgende PR op `main` richten. Conflicten in
   DECISIONS.md zijn meestal twee nieuwe besluiten onderaan: houd beide.
@@ -181,14 +183,16 @@ Korte portrait-video's die een onderwerp uitleggen, nu bij kwijtschelding.
       **nooit pushen**, en nieuw werk altijd vanaf `origin/main` beginnen.
       Opruimen kan, maar alleen met Fabians akkoord.
 - [ ] Nog open uit design review en fietsendesign: tegels zelf ordenen en
-      aanpassen op het startscherm ("geen prio"); fietsen-flows 04 (hoe lang
-      staat mijn fiets) en 05 (pas blokkeren); Apple Wallet echt koppelen;
+      aanpassen op het startscherm ("geen prio"); Apple Wallet echt koppelen;
       scherp Dappre-icoon aanleveren (`fp-dappre` is een 1x-export).
 - [ ] Lokale restanten: branch `fietsen-02-pas-toevoegen` (oude WIP, vervangen
       door `fietsen-02-passen-toevoegen`), de bouwbranches `testflight-30/31/32`
-      (zitten al in `main`), twee git-worktrees in `/private/tmp/claude-501/…`
+      (zitten al in `main`), drie git-worktrees in `/private/tmp/claude-501/…`
       en de extra simulators "iPhone 17 Pro Fietsen" en "… Buurtfilters".
       Opruimen kan, maar alleen met Fabians akkoord.
+- [ ] Testopname (PR #18) niet samenvoegen tot Fabian het zegt (17-12: "nog
+      niet"). Waarschijnlijk eerst de echte opdrachten erin; de drie in
+      `DenHaagApp.swift` zijn voorbeelden.
 - [ ] Microfoon en fotokiezer in de meldflow zijn niet getest (kan niet in de
       simulator). Op het toestel nalopen.
 

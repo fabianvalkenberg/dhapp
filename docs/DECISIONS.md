@@ -589,3 +589,11 @@ Het samenvoegen van #16 werd eerst tegengehouden door de automatische
 toestemmingscheck, omdat Fabian die PR nog niet had gezien. Na zijn "ja" wel
 gedaan.
 
+
+## 2026-12-14 · Fietsen-flows 04 en 05 worden niet gebouwd
+
+Fabian: de fietsen hoeven nu niet verder ("dat moet helemaal niet toegevoegd
+worden"), ook "Pas kwijt?" niet. Flow 04 (hoe lang staat mijn fiets) heeft in
+Figma alleen een stappenschema, flow 05 (pas blokkeren) is daar leeg. "Pas
+kwijt?" in het pasdetail blijft daarom de melding dat blokkeren nog niet kan.
+**Terug op tafel:** pas als er voor 04 of 05 schermen in Figma staan en Fabian erom vraagt.
